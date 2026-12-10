@@ -1,0 +1,45 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <title>Fintech AI Assistant</title>
+
+    <!-- Correct CSS reference -->
+    <link rel="stylesheet" href="/static/landing.css">
+
+    <script>
+        function showStreamlitInfo() {
+            alert(
+                "To open the chat UI:\n\n" +
+                "1. Go to your Colab notebook.\n" +
+                "2. Scroll to Phase 4 output.\n" +
+                "3. Use the Streamlit Cloudflare URL displayed there.\n\n" +
+                "FastAPI cannot open Streamlit directly."
+            );
+        }
+    </script>
+</head>
+
+<body>
+
+    <div class="glass-card">
+        <h1>💬 Fintech AI Assistant</h1>
+
+        <p>
+            Your intelligent, secure, retrieval-augmented FAQ assistant.<br>
+            Powered by <strong>FAISS + Phi-3.5-Mini-Instruct + Hybrid Grounding</strong>.<br>
+            Zero hallucinations. Fully explainable. Enterprise-grade.
+        </p>
+
+        <!-- CTA Button — Streamlit lives outside FastAPI -->
+        <a class="cta-btn" href="#" onclick="showStreamlitInfo(); return false;">
+            Open AI Assistant
+        </a>
+
+        <div class="footer">
+            © 2025 Fintech AI | Privacy-First · Secure · Context-Grounded
+        </div>
+    </div>
+
+</body>
+</html>

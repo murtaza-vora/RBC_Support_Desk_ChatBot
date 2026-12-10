@@ -1,0 +1,347 @@
+/* ============================================================
+   EDITORIAL PRIVATE-BANKING THEME — Streamlit Frontend
+   Palette: Warm Alabaster, Deep Botanical Forest, Burnished Brass
+   ============================================================ */
+
+@import url('https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght@9..144,500;9..144,600&family=Plus+Jakarta+Sans:wght@400;500;600;700&display=swap');
+
+:root {
+    --bg-canvas: #F6F3EC;
+    --bg-sidebar: #EDE7DB;
+    --bg-card: #FFFFFF;
+    --bg-sage: #EBF1EC;
+    --bg-brass-soft: #F5ECD7;
+    --ink-primary: #1C1917;
+    --ink-secondary: #57534E;
+    --ink-muted: #78716C;
+    --forest: #143D2B;
+    --forest-hover: #1D523B;
+    --brass: #B3853B;
+    --brass-dark: #8C6424;
+    --border-stone: #DFD8C8;
+    --border-sage: #C6D6CA;
+}
+
+/* Base canvas & typography */
+html, body, [data-testid="stAppViewContainer"], .stApp {
+    background-color: var(--bg-canvas) !important;
+    color: var(--ink-primary) !important;
+    font-family: "Plus Jakarta Sans", -apple-system, BlinkMacSystemFont, sans-serif !important;
+}
+
+[data-testid="stHeader"] {
+    background: rgba(246, 243, 236, 0.85) !important;
+    backdrop-filter: blur(8px);
+}
+
+/* Sidebar styling */
+[data-testid="stSidebar"] {
+    background-color: var(--bg-sidebar) !important;
+    border-right: 1px solid var(--border-stone) !important;
+}
+
+[data-testid="stSidebar"] * {
+    color: var(--ink-primary);
+}
+
+/* ============================================================
+   HERO HEADER
+   ============================================================ */
+.hero {
+    background: var(--forest);
+    border-radius: 16px;
+    padding: 28px 32px;
+    margin-bottom: 24px;
+    border: 1px solid #0E2B1E;
+    box-shadow: 0 10px 28px rgba(20, 61, 43, 0.12);
+    position: relative;
+    overflow: hidden;
+}
+
+.hero::after {
+    content: "";
+    position: absolute;
+    top: 0;
+    left: 0;
+    right: 0;
+    height: 3px;
+    background: linear-gradient(90deg, var(--brass), #D8B46C, var(--brass));
+}
+
+.hero-eyebrow {
+    display: inline-block;
+    font-size: 0.72rem;
+    font-weight: 600;
+    letter-spacing: 0.12em;
+    text-transform: uppercase;
+    color: #E6C98B;
+    background: rgba(230, 201, 139, 0.12);
+    border: 1px solid rgba(230, 201, 139, 0.30);
+    padding: 4px 10px;
+    border-radius: 999px;
+    margin-bottom: 12px;
+}
+
+.hero h1 {
+    font-family: "Fraunces", Georgia, serif !important;
+    font-size: 2rem !important;
+    font-weight: 500 !important;
+    color: #FBF9F5 !important;
+    margin: 0 0 8px 0 !important;
+    letter-spacing: -0.01em;
+    line-height: 1.2;
+}
+
+.hero p {
+    color: #D6DFD9 !important;
+    font-size: 0.96rem;
+    margin: 0;
+    max-width: 640px;
+    line-height: 1.5;
+}
+
+/* ============================================================
+   QUICK PROMPT SECTION
+   ============================================================ */
+.prompt-label {
+    font-size: 0.78rem;
+    font-weight: 600;
+    letter-spacing: 0.08em;
+    text-transform: uppercase;
+    color: var(--ink-muted);
+    margin: 6px 0 10px 2px;
+}
+
+/* ============================================================
+   BUTTONS
+   ============================================================ */
+.stButton > button {
+    background-color: var(--bg-card) !important;
+    color: var(--forest) !important;
+    border: 1px solid var(--border-stone) !important;
+    border-radius: 10px !important;
+    font-weight: 500 !important;
+    font-size: 0.88rem !important;
+    padding: 10px 14px !important;
+    text-align: left !important;
+    transition: all 0.18s ease !important;
+    box-shadow: 0 1px 2px rgba(28, 25, 23, 0.04) !important;
+}
+
+.stButton > button:hover {
+    background-color: var(--bg-sage) !important;
+    border-color: var(--forest) !important;
+    color: var(--forest) !important;
+    transform: translateY(-1px);
+}
+
+/* ============================================================
+   CHAT MESSAGE BUBBLES
+   ============================================================ */
+[data-testid="stChatMessage"] {
+    background-color: var(--bg-card) !important;
+    border: 1px solid var(--border-stone) !important;
+    border-radius: 14px !important;
+    padding: 16px 20px !important;
+    margin-bottom: 14px !important;
+    box-shadow: 0 2px 8px rgba(28, 25, 23, 0.04);
+}
+
+[data-testid="stChatMessage"]:has([data-testid="chatAvatarIcon-user"]) {
+    background-color: var(--bg-sage) !important;
+    border-color: var(--border-sage) !important;
+}
+
+/* Structured Answer Elements */
+.short-answer-box {
+    background: var(--bg-canvas);
+    border-left: 3px solid var(--forest);
+    border-radius: 0 10px 10px 0;
+    padding: 12px 16px;
+    margin-bottom: 14px;
+    color: var(--ink-primary);
+    font-size: 0.96rem;
+    line-height: 1.55;
+}
+
+.short-answer-label {
+    font-size: 0.72rem;
+    font-weight: 700;
+    letter-spacing: 0.08em;
+    text-transform: uppercase;
+    color: var(--forest);
+    margin-bottom: 4px;
+}
+
+.citation-row {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    gap: 8px;
+    margin-top: 14px;
+    padding-top: 12px;
+    border-top: 1px solid var(--border-stone);
+}
+
+.citation-pill {
+    display: inline-flex;
+    align-items: center;
+    font-size: 0.76rem;
+    font-weight: 600;
+    color: var(--brass-dark);
+    background: var(--bg-brass-soft);
+    border: 1px solid #E3D2AE;
+    padding: 3px 10px;
+    border-radius: 999px;
+}
+
+.confidence-pill {
+    display: inline-flex;
+    align-items: center;
+    font-size: 0.76rem;
+    font-weight: 600;
+    color: var(--forest);
+    background: var(--bg-sage);
+    border: 1px solid var(--border-sage);
+    padding: 3px 10px;
+    border-radius: 999px;
+    margin-left: auto;
+}
+
+/* ============================================================
+   SIDEBAR EVIDENCE CARDS
+   ============================================================ */
+.sidebar-section-title {
+    font-family: "Fraunces", Georgia, serif;
+    font-size: 1.15rem;
+    font-weight: 600;
+    color: var(--forest);
+    margin-bottom: 4px;
+}
+
+.sidebar-subtitle {
+    font-size: 0.82rem;
+    color: var(--ink-secondary);
+    margin-bottom: 14px;
+}
+
+.evidence-card {
+    background: var(--bg-card);
+    border: 1px solid var(--border-stone);
+    border-radius: 12px;
+    padding: 14px 15px;
+    margin-bottom: 12px;
+    box-shadow: 0 2px 6px rgba(28, 25, 23, 0.04);
+}
+
+.evidence-header {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    margin-bottom: 8px;
+    gap: 8px;
+}
+
+.evidence-cit {
+    font-size: 0.72rem;
+    font-weight: 700;
+    letter-spacing: 0.05em;
+    color: var(--brass-dark);
+    background: var(--bg-brass-soft);
+    border: 1px solid #E3D2AE;
+    padding: 2px 8px;
+    border-radius: 999px;
+}
+
+.evidence-topic {
+    font-size: 0.72rem;
+    font-weight: 600;
+    color: var(--ink-secondary);
+    text-transform: uppercase;
+    letter-spacing: 0.05em;
+}
+
+.evidence-question {
+    font-weight: 600;
+    font-size: 0.88rem;
+    color: var(--ink-primary);
+    margin-bottom: 6px;
+    line-height: 1.35;
+}
+
+.evidence-chunk {
+    font-size: 0.82rem;
+    color: var(--ink-secondary);
+    line-height: 1.5;
+    margin-bottom: 10px;
+}
+
+.score-track {
+    width: 100%;
+    height: 6px;
+    background: #EAE4D7;
+    border-radius: 999px;
+    overflow: hidden;
+    margin-bottom: 6px;
+}
+
+.score-bar {
+    height: 100%;
+    border-radius: 999px;
+    background: linear-gradient(90deg, var(--forest), var(--brass));
+}
+
+.evidence-footer {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    font-size: 0.76rem;
+    color: var(--ink-muted);
+}
+
+.evidence-footer a {
+    color: var(--forest) !important;
+    font-weight: 600;
+    text-decoration: none;
+}
+
+.evidence-footer a:hover {
+    text-decoration: underline;
+}
+
+/* ============================================================
+   CHAT INPUT
+   ============================================================ */
+[data-testid="stBottom"] {
+    background: var(--bg-canvas) !important;
+}
+
+[data-testid="stChatInput"] {
+    background: var(--bg-card) !important;
+    border: 1.5px solid var(--border-stone) !important;
+    border-radius: 14px !important;
+    box-shadow: 0 4px 16px rgba(28, 25, 23, 0.06) !important;
+}
+
+[data-testid="stChatInput"]:focus-within {
+    border-color: var(--forest) !important;
+    box-shadow: 0 0 0 3px rgba(20, 61, 43, 0.12) !important;
+}
+
+[data-testid="stChatInput"] textarea,
+[data-testid="stChatInput"] input {
+    background: transparent !important;
+    color: var(--ink-primary) !important;
+    caret-color: var(--forest) !important;
+    font-weight: 400 !important;
+}
+
+[data-testid="stChatInput"] textarea::placeholder {
+    color: var(--ink-muted) !important;
+    opacity: 1 !important;
+}
+
+.typing {
+    font-style: italic;
+    color: var(--ink-secondary);
+}
