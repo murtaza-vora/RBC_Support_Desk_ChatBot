@@ -1,77 +1,38 @@
 # ============================================================
-# Base Image (Slim, Cloud Run Friendly)
+# Production / Hugging Face Spaces Container (FastAPI + Streamlit)
 # ============================================================
 FROM python:3.11-slim
 
-ENV PYTHONDONTWRITEBYTECODE=1
-ENV PYTHONUNBUFFERED=1
+ENV PYTHONDONTWRITEBYTECODE=1 \
+    PYTHONUNBUFFERED=1 \
+    OMP_NUM_THREADS=1 \
+    KMP_DUPLICATE_LIB_OK=TRUE \
+    HF_HOME=/tmp/huggingface \
+    DEPLOY_ENV=local \
+    GEN_MODE=local \
+    ENFORCE_GROUNDING=true
 
 WORKDIR /app
 
-# ============================================================
-# System Dependencies (FAISS + Torch CPU)
-# ============================================================
+# System dependencies for FAISS & PyTorch CPU
 RUN apt-get update && apt-get install -y --no-install-recommends \
-        build-essential \
         libgomp1 \
     && rm -rf /var/lib/apt/lists/*
 
-# ============================================================
-# Install Python Dependencies
-# ============================================================
+# Install Python dependencies
 COPY requirements.txt .
-
-# 1. Install CPU-only PyTorch
 RUN pip install --no-cache-dir \
-    torch==2.1.2 --index-url https://download.pytorch.org/whl/cpu
+        torch==2.2.2 --index-url https://download.pytorch.org/whl/cpu \
+    && pip install --no-cache-dir -r requirements.txt
 
-# 2. Install remaining dependencies
-RUN pip install --no-cache-dir -r requirements.txt
+# Pre-cache MiniLM embedding model (~90 MB) for instant startup
+RUN python -c "from sentence_transformers import SentenceTransformer; SentenceTransformer('sentence-transformers/all-MiniLM-L6-v2', device='cpu')"
 
-# ============================================================
-# Copy Application Code
-# ============================================================
+# Copy application code and FAISS index
 COPY . .
+RUN chmod +x /app/start_hf.sh && mkdir -p /app/logs /tmp/huggingface && chmod -R 777 /app/logs /tmp/huggingface
 
-# ============================================================
-# FORCE INCLUDE FAISS + ONNX + EMBEDDINGS
-# ============================================================
-RUN mkdir -p /app/data/index
+# Hugging Face Spaces default port
+EXPOSE 7860
 
-# FAISS + metadata
-COPY data/index/rbc_faiss.index        /app/data/index/
-COPY data/index/rbc_embeddings.npy     /app/data/index/
-COPY data/index/rbc_metadata.parquet   /app/data/index/
-
-# ============================================================
-# MiniLM ONNX (Cloud Run Encoder)
-# ============================================================
-COPY data/index/minilm.onnx            /app/data/index/
-
-# Tokenizer files (MiniLM)
-COPY data/index/config.json            /app/data/index/
-COPY data/index/tokenizer.json         /app/data/index/
-COPY data/index/tokenizer_config.json  /app/data/index/
-COPY data/index/special_tokens_map.json /app/data/index/
-
-# ============================================================
-# Prepare Logs Directory
-# ============================================================
-RUN mkdir -p /app/logs
-
-# ============================================================
-# Cloud Run Environment Variables
-# ============================================================
-ENV DEPLOY_ENV=cloud
-ENV GEN_MODE=groq
-ENV ENFORCE_GROUNDING=true
-
-# ============================================================
-# Expose FastAPI Port
-# ============================================================
-EXPOSE 8000
-
-# ============================================================
-# Start API Server
-# ============================================================
-CMD ["uvicorn", "src.api.main:app", "--host", "0.0.0.0", "--port", "8000"]
+CMD ["/app/start_hf.sh"]
